@@ -12,7 +12,7 @@ class MinioServices(IMinioService):
             endpoint=config.MINIO_ENDPOINT,
             access_key=config.MINIO_ACCESS_KEY,
             secret_key=config.MINIO_SECRET_KEY,
-            secure=False,
+            secure=config.MINIO_SECURE,
         )
     def download_file(self, bucket_name: str, object_name: str, file_path: str) -> None:
         try:

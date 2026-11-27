@@ -20,11 +20,36 @@ services:
       - Jwt__Issuer=iem
       - Jwt__Audience=iem
       - Jwt__ExpiresInMinutes=10080
+      - RagService__Url=http://agentic-rag:8000/
     depends_on:
       - postgres
       - valkey
       - minio
       - qdrant
+      - agentic-rag
+    networks:
+      - backend-network
+
+  agentic-rag:
+    build:
+      context: ../../agentic-rag
+      dockerfile: Dockerfile
+    container_name: agentic_rag
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../../agentic-rag/.env
+    environment:
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=123456@An
+      - MINIO_SECURE=false
+      - POSTGRES_CHECKPOINT_URL=postgresql://admin:123456%40An@postgres:5432/iem?sslmode=disable
+      - QDRANT_URL=http://qdrant:6333
+    depends_on:
+      - postgres
+      - qdrant
+      - minio
     networks:
       - backend-network
 
