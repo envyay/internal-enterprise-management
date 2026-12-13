@@ -3,6 +3,17 @@
 An internal enterprise management suite combining **Task/Project/Department Management**, **Role-Based Access Control (RBAC)**, **Document Storage**, and an **Agentic RAG Knowledge Base Assistant**.
 
 ---
+## Test Account
+
+**Live Demo:** https://iem.youngpower.vn
+
+
+For local testing without SMTP email delivery:
+
+- **Email**: `user@mail.com`
+- **OTP**: `123456`
+---
+
 
 ## Screenshots
 
@@ -127,9 +138,3 @@ done
 
 ---
 
-## Test Account
-
-For local testing without SMTP email delivery:
-
-- **Email**: `user@mail.com`
-- **OTP**: `123456`
