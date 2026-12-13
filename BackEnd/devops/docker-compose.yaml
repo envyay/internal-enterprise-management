@@ -104,7 +104,7 @@ services:
       MINIO_ROOT_PASSWORD: 123456@An
     volumes:
       - minio_data:/data
-    command: server /data --console-address ":9331"
+    command: server /data --console-address ":9001"
     networks:
       - backend-network
 
