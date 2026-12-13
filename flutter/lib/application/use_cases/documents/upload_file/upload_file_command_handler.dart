@@ -1,10 +1,9 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:enterprise_management/application/use_cases/documents/upload_file/upload_file_command.dart';
 import 'package:enterprise_management/infrastructure/repositories/document_repository.dart';
 import 'package:enterprise_management/shared_kernel/cqrs/cqrs.dart';
 import 'package:enterprise_management/shared_kernel/result/result.dart';
+import 'package:flutter/foundation.dart';
 
 class UploadFilesCommandHandler
     extends ICommandHandler<UploadFilesCommand, bool> {
@@ -20,8 +19,11 @@ class UploadFilesCommandHandler
   Future<Result<bool>> handle(UploadFilesCommand command) async {
     await Future.wait(
       command.files.map((doc) async {
+        final bytes = doc.bytes;
+        if (bytes == null) {
+          throw StateError('Document bytes are missing for ${doc.name}');
+        }
 
-        final file = File(doc.path);
         final url = await _documentRepository.uploadDocument(
           objectName: doc.objectName,
           expiresInSeconds: 300,
@@ -29,10 +31,10 @@ class UploadFilesCommandHandler
 
         final res = await _dio.put(
           url,
-          data: file.openRead(),
+          data: Stream.value(bytes),
           options: Options(
             headers: {
-              Headers.contentLengthHeader: doc.size,
+              if (!kIsWeb) Headers.contentLengthHeader: doc.size,
               Headers.contentTypeHeader: 'application/octet-stream',
             },
             responseType: ResponseType.plain,

@@ -53,6 +53,18 @@ services:
     networks:
       - backend-network
 
+  flutter-web:
+    build:
+      context: ../../flutter
+      dockerfile: Dockerfile
+    container_name: flutter_web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+    networks:
+      - backend-network
+
   # --- Database & Services ---
   postgres:
     image: postgres:18

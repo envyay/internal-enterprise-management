@@ -3,6 +3,8 @@ import 'package:enterprise_management/application/use_cases/documents/open_docum
 import 'package:enterprise_management/infrastructure/repositories/document_repository.dart';
 import 'package:enterprise_management/shared_kernel/cqrs/query_handler.dart';
 import 'package:enterprise_management/shared_kernel/result/result.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
@@ -18,6 +20,29 @@ class OpenDocumentQueryHandler extends IQueryHandler<OpenDocumentQuery, bool> {
 
   @override
   Future<Result<bool>> handle(OpenDocumentQuery query) async {
+    if (kIsWeb) {
+      final url = await _documentRepository.downloadDocument(
+        objectName: query.document.objectName,
+        expiresInSeconds: 300,
+      );
+
+      final res = await _dio.get<List<int>>(
+        url,
+        options: Options(responseType: ResponseType.bytes),
+      );
+
+      final data = res.data;
+      if (res.statusCode == 200 && data != null) {
+        await FilePicker.saveFile(
+          fileName: query.document.name,
+          bytes: Uint8List.fromList(data),
+        );
+        return Result.success(true);
+      }
+
+      return Result.failure(.unexpected('Failed to download document'));
+    }
+
     final dir = await getApplicationDocumentsDirectory();
     final filePath = p.join(dir.path, "IEM", query.document.name);
 

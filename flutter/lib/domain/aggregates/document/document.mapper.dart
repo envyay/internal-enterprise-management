@@ -64,6 +64,12 @@ class DocumentMapper extends ClassMapperBase<Document> {
     opt: true,
     def: '',
   );
+  static List<int>? _$bytes(Document v) => v.bytes;
+  static const Field<Document, List<int>> _f$bytes = Field(
+    'bytes',
+    _$bytes,
+    opt: true,
+  );
 
   @override
   final MappableFields<Document> fields = const {
@@ -77,6 +83,7 @@ class DocumentMapper extends ClassMapperBase<Document> {
     #status: _f$status,
     #extension: _f$extension,
     #path: _f$path,
+    #bytes: _f$bytes,
   };
 
   static Document _instantiate(DecodingData data) {
@@ -91,6 +98,7 @@ class DocumentMapper extends ClassMapperBase<Document> {
       status: data.dec(_f$status),
       extension: data.dec(_f$extension),
       path: data.dec(_f$path),
+      bytes: data.dec(_f$bytes),
     );
   }
 
@@ -151,6 +159,7 @@ extension DocumentValueCopy<$R, $Out> on ObjectCopyWith<$R, Document, $Out> {
 
 abstract class DocumentCopyWith<$R, $In extends Document, $Out>
     implements ClassCopyWith<$R, $In, $Out> {
+  ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>>? get bytes;
   $R call({
     String? id,
     DateTime? createdAt,
@@ -162,6 +171,7 @@ abstract class DocumentCopyWith<$R, $In extends Document, $Out>
     int? status,
     String? extension,
     String? path,
+    List<int>? bytes,
   });
   DocumentCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
@@ -175,6 +185,15 @@ class _DocumentCopyWithImpl<$R, $Out>
   late final ClassMapperBase<Document> $mapper =
       DocumentMapper.ensureInitialized();
   @override
+  ListCopyWith<$R, int, ObjectCopyWith<$R, int, int>>? get bytes =>
+      $value.bytes != null
+      ? ListCopyWith(
+          $value.bytes!,
+          (v, t) => ObjectCopyWith(v, $identity, t),
+          (v) => call(bytes: v),
+        )
+      : null;
+  @override
   $R call({
     String? id,
     Object? createdAt = $none,
@@ -186,6 +205,7 @@ class _DocumentCopyWithImpl<$R, $Out>
     int? status,
     String? extension,
     String? path,
+    Object? bytes = $none,
   }) => $apply(
     FieldCopyWithData({
       if (id != null) #id: id,
@@ -198,6 +218,7 @@ class _DocumentCopyWithImpl<$R, $Out>
       if (status != null) #status: status,
       if (extension != null) #extension: extension,
       if (path != null) #path: path,
+      if (bytes != $none) #bytes: bytes,
     }),
   );
   @override
@@ -212,6 +233,7 @@ class _DocumentCopyWithImpl<$R, $Out>
     status: data.get(#status, or: $value.status),
     extension: data.get(#extension, or: $value.extension),
     path: data.get(#path, or: $value.path),
+    bytes: data.get(#bytes, or: $value.bytes),
   );
 
   @override

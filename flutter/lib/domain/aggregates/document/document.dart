@@ -16,6 +16,7 @@ class Document extends AggregateRoot<String> with DocumentMappable {
     required this.status,
     required this.extension,
     this.path = '',
+    this.bytes,
   });
 
   final String? referenceId;
@@ -26,4 +27,5 @@ class Document extends AggregateRoot<String> with DocumentMappable {
   final int status;
   final String extension;
   final String path;
+  final List<int>? bytes;
 }

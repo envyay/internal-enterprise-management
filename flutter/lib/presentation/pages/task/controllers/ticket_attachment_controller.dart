@@ -3,6 +3,7 @@ import 'package:enterprise_management/domain/aggregates/document/document.dart';
 import 'package:enterprise_management/shared_kernel/cqrs/mediator.dart';
 import 'package:enterprise_management/shared_kernel/result/result.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
@@ -19,9 +20,9 @@ class TicketAttachmentController extends _$TicketAttachmentController {
   }
 
   Future<List<Document>> pickAttachment() async {
-    final documentsDir = await getApplicationDocumentsDirectory();
+    final documentsDir = kIsWeb ? null : await getApplicationDocumentsDirectory();
     final files = await FilePicker.pickFiles(
-      initialDirectory: documentsDir.path,
+      initialDirectory: documentsDir?.path,
       type: FileType.custom,
       allowedExtensions: [
         'pdf',
@@ -38,6 +39,7 @@ class TicketAttachmentController extends _$TicketAttachmentController {
     final futures = files.map((x) async  {
       final objectName = '${Uuid().v7()}.${x.extension}';
       final size = await x.xFile.length();
+      final bytes = await x.xFile.readAsBytes();
       return Document(
         id: '',
         name: x.name,
@@ -46,7 +48,8 @@ class TicketAttachmentController extends _$TicketAttachmentController {
         size: size,
         status: 1,
         extension: x.extension ?? '',
-        path: x.path ?? ''
+        path: kIsWeb ? '' : (x.path ?? ''),
+        bytes: bytes,
       );
     });
 

@@ -4,6 +4,7 @@ import 'package:enterprise_management/infrastructure/repositories/document_repos
 import 'package:enterprise_management/shared_kernel/cqrs/cqrs.dart';
 import 'package:enterprise_management/shared_kernel/result/result.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -19,9 +20,11 @@ class UploadDocumentQueryHandler
 
   @override
   Future<Result<bool>> handle(UploadDocumentQuery query) async {
-    final documentsDir = await getApplicationDocumentsDirectory();
+    final documentsDir = kIsWeb
+        ? null
+        : await getApplicationDocumentsDirectory();
     final documents = await FilePicker.pickFiles(
-      initialDirectory: documentsDir.path,
+      initialDirectory: documentsDir?.path,
       type: FileType.custom,
       allowedExtensions: [
         'pdf',
