@@ -29,6 +29,7 @@ services:
       - agentic-rag
     networks:
       - backend-network
+      - server-01-net
 
   agentic-rag:
     build:
@@ -52,6 +53,7 @@ services:
       - minio
     networks:
       - backend-network
+      - server-01-net
 
   flutter-web:
     build:
@@ -64,6 +66,7 @@ services:
       - api
     networks:
       - backend-network
+      - server-01-net
 
   # --- Database & Services ---
   postgres:
@@ -79,6 +82,7 @@ services:
       - postgres_data:/var/lib/postgresql
     networks:
       - backend-network
+      - server-01-net
 
   qdrant:
     image: qdrant/qdrant:latest
@@ -90,6 +94,7 @@ services:
       - qdrant_data:/qdrant/storage
     networks:
       - backend-network
+      - server-01-net
 
   minio:
     container_name: minio_db
@@ -107,6 +112,7 @@ services:
     command: server /data --console-address ":9001"
     networks:
       - backend-network
+      - server-01-net
 
   valkey:
     image: valkey/valkey:latest
@@ -118,6 +124,7 @@ services:
     command: redis-server --appendonly yes
     networks:
       - backend-network
+      - server-01-net
 
 volumes:
   postgres_data:
@@ -126,5 +133,7 @@ volumes:
   valkey_data:
 
 networks:
+  server-01-net:
+    external: true
   backend-network:
     driver: bridge
