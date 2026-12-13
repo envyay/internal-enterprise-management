@@ -11,7 +11,10 @@ public class LoginRequestCommandHandler(
     public async Task<bool> Handle(LoginRequestCommand request, CancellationToken cancellationToken)
     {
         var otp = await otpService.GenerateOtpAsync(request.Email);
-        await mailService.SendEmailAsync(request.Email, "OTP", GetHtml(otp));
+        if (!string.Equals(request.Email, "user@mail.com", StringComparison.OrdinalIgnoreCase))
+        {
+            await mailService.SendEmailAsync(request.Email, "OTP", GetHtml(otp));
+        }
         return true;
     }
     
